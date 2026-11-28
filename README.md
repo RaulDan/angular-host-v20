@@ -33,6 +33,9 @@ the host after changing configuration or recovering a failed remote. The hosts
 load `./mount` and call its disposer on navigation; an unavailable remote shows
 its own error instead of blocking siblings. Each remote owns its framework and
 Shadow DOM styles; Angular 20 is not shared with the Angular 22 book runtime.
+The host passes a page-local event bus to the remote mounts. The to-do remote
+publishes `goals:changed` after saving a goal, and the mounted goals remote
+subscribes and refreshes. The book remote's existing browser event remains separate.
 
 Run `npm ci` and `npm run build` in this host. For deployment, publish each
 remote's federation output with all chunks intact, configure the deployed host's
